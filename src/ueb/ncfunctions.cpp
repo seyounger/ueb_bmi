@@ -834,6 +834,8 @@ int create3DNC_uebOutputs(
         ERR(retncval);
     if ((retncval = nc_put_var_float(ncid_out, x_varid, &x_inp[0])))
         ERR(retncval);
+    delete[] y_inp;
+    delete[] x_inp;
     // close files
     if ((retncval = nc_close(ncid)))
         ERR(retncval);
@@ -1645,6 +1647,7 @@ int read2DNC(
         for (int ix = 0; ix < Nxdim; ix++) pvar_in[nj][ix] = ta_inp[ix];
         // ncfunc_ss  <<"step no %d\n",nj);
     } /* next record */
+    delete[] ta_inp;
     /*ycorvar = new float[Nydim];
     xcorvar = new float[Nxdim];
     // Read the coordinate (dimensions) variable data.
@@ -1714,6 +1717,7 @@ int read2DNC(const char* FILE_NAME, const char* VAR_NAME, float**& pvar_in) {
         for (int ix = 0; ix < Nxdim; ix++) pvar_in[nj][ix] = ta_inp[ix];
         // ncfunc_ss  <<"step no %d\n",nj);
     } /* next record */
+    delete[] ta_inp;
     /*ycorvar = new float[Nydim];
     xcorvar = new float[Nxdim];
     // Read the coordinate (dimensions) variable data.
@@ -1788,6 +1792,7 @@ int read2DNC(
         for (int ix = 0; ix < Nxdim; ix++) pvar_in[nj][ix] = ta_inp[ix];
         // ncfunc_ss  <<"step no %d\n",nj);
     } /* next record */
+    delete[] ta_inp;
     /*ycorvar = new float[Nydim];
     xcorvar = new float[Nxdim];
     // Read the coordinate (dimensions) variable data.
